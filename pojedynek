@@ -1,0 +1,118 @@
+import random
+import time
+
+
+
+tulipan_hp = 100
+stokrotka_hp = 100
+
+tulipan_moc = 15
+stokrotka_moc = 12
+
+tulipan_specjal = 25
+stokrotka_specjal = 20
+
+
+
+def pauza():
+    time.sleep(1)
+
+def atak(nazwa, moc):
+    dmg = random.randint(moc - 5, moc + 5)
+    print(f"{nazwa} atakuje za {dmg} obrażeń!")
+    return dmg
+
+def atak_specjalny(nazwa, moc):
+    dmg = random.randint(moc, moc + 10)
+    print(f"{nazwa} używa ATAKU SPECJALNEGO za {dmg}!")
+    return dmg
+
+def leczenie(nazwa):
+    heal = random.randint(10, 20)
+    print(f"{nazwa} leczy się za {heal} HP!")
+    return heal
+
+def wybor_gracza():
+    print("\nTwój ruch:")
+    print("1 - Atak")
+    print("2 - Atak specjalny")
+    print("3 - Leczenie")
+
+    wybor = input("Wybierz akcję: ")
+
+    if wybor not in ["1", "2", "3"]:
+        print("Zły wybór! Tracisz turę!")
+        return 0
+    return int(wybor)
+
+def ruch_stokrotki():
+    return random.choice([1, 1, 2, 3])  # częściej zwykły atak
+
+
+
+print("🌷 vs 🌼 - POJEDYNEK KWIATÓW 🌼 vs 🌷")
+pauza()
+
+tura = 1
+
+while tulipan_hp > 0 and stokrotka_hp > 0:
+    print("\n========================")
+    print(f"TURA {tura}")
+    print("========================")
+    print(f"Tulipan HP: {tulipan_hp}")
+    print(f"Stokrotka HP: {stokrotka_hp}")
+
+    # RUCH GRACZA (TULIPAN)
+    akcja = wybor_gracza()
+
+    if akcja == 1:
+        dmg = atak("Tulipan", tulipan_moc)
+        stokrotka_hp -= dmg
+
+    elif akcja == 2:
+        dmg = atak_specjalny("Tulipan", tulipan_specjal)
+        stokrotka_hp -= dmg
+
+    elif akcja == 3:
+        heal = leczenie("Tulipan")
+        tulipan_hp += heal
+
+    pauza()
+
+    if stokrotka_hp <= 0:
+        break
+
+    # RUCH STOKROTKI
+    print("\nRuch stokrotki...")
+    pauza()
+
+    akcja_s = ruch_stokrotki()
+
+    if akcja_s == 1:
+        dmg = atak("Stokrotka", stokrotka_moc)
+        tulipan_hp -= dmg
+
+    elif akcja_s == 2:
+        dmg = atak_specjalny("Stokrotka", stokrotka_specjal)
+        tulipan_hp -= dmg
+
+    elif akcja_s == 3:
+        heal = leczenie("Stokrotka")
+        stokrotka_hp += heal
+
+    pauza()
+
+    tura += 1
+
+
+print("\n========================")
+print("KONIEC WALKI!")
+print("========================")
+
+if tulipan_hp > 0:
+    print("🌷 Tulipan wygrywa!")
+else:
+    print("🌼 Stokrotka wygrywa!")
+
+print(f"Ostateczne HP Tulipana: {tulipan_hp}")
+print(f"Ostateczne HP Stokrotki: {stokrotka_hp}")
